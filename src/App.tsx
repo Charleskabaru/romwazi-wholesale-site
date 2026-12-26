@@ -1,0 +1,416 @@
+import React, { useEffect, useState } from 'react';
+import {
+  MessageCircle,
+  Phone,
+  Truck,
+  CreditCard,
+  ChevronDown,
+  MapPin,
+  Clock,
+  Navigation,
+  Wallet,
+  Package,
+} from 'lucide-react';
+import {
+  AREAS_SUPPLIED,
+  BUSINESS,
+  FAQS,
+  FREE_DELIVERY_END_TEXT,
+  HOLIDAY_NOTICE_ON,
+  HOLIDAY_REOPEN_TEXT,
+  MIN_DELIVERY_ORDER_KES,
+  PRODUCT_HEROES,
+  buildWhatsappUrl,
+  formatKes,
+} from './data/storeConfig';
+import { ProductHero } from './types/wholesale';
+import { getNairobiNormalStatus } from './utils/nairobiTime';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+
+const ProductHeroImage: React.FC<{ item: ProductHero }> = ({ item }) => {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        role="img"
+        aria-label={item.imageAlt}
+        className="w-full aspect-[4/3] bg-slate-100 flex flex-col items-center justify-center text-slate-500 p-6 text-center"
+      >
+        <Package className="w-8 h-8 mb-2" aria-hidden="true" />
+        <p className="text-sm font-semibold">{item.title}</p>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={item.imageSrc}
+      alt={item.imageAlt}
+      loading="lazy"
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="w-full h-full aspect-[4/3] object-cover"
+    />
+  );
+};
+
+export function App() {
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+  const [normalHours, setNormalHours] = useState(() => getNairobiNormalStatus());
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setNormalHours(getNairobiNormalStatus());
+    }, 60000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div id="top" className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
+      {/* 1. STICKY TOP BAR */}
+      <Header />
+
+      <main className="flex-1">
+        {/* 2. MAIN HERO */}
+        <section className="bg-white border-b border-slate-200">
+          <div className="max-w-[1120px] mx-auto px-4 py-8 sm:py-12">
+            {HOLIDAY_NOTICE_ON && (
+              <p className="mb-4 text-sm font-medium text-[#9A3412] bg-orange-50 border border-orange-200 rounded-lg px-3.5 py-2.5 leading-snug">
+                Closed for the holidays, reopening {HOLIDAY_REOPEN_TEXT}. Orders sent on WhatsApp
+                will be processed from then.
+              </p>
+            )}
+
+            <h1 className="font-display text-[clamp(1.85rem,5vw,3rem)] font-extrabold text-[#0A2463] leading-[1.1] tracking-tight text-balance max-w-2xl">
+              Wholesale FMCG supply for dukas and kiosks in Eastlands.
+            </h1>
+
+            <p className="mt-3 text-base sm:text-lg text-slate-600 max-w-xl">
+              Genuine sealed goods from trusted brands.
+            </p>
+
+            {/* Two highlighted facts */}
+            <div className="mt-5 flex flex-wrap gap-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-semibold text-[#0A2463]">
+                <Truck className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                <span>Free delivery across Eastlands</span>
+              </div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-sm font-semibold text-[#0A2463]">
+                <Wallet className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+                <span>Min. order {formatKes(MIN_DELIVERY_ORDER_KES)}</span>
+              </div>
+            </div>
+
+            {/* Two CTA buttons */}
+            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <a
+                href={buildWhatsappUrl(
+                  'Hello Romwazi Enterprises Ltd, I would like to place a wholesale order.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[48px] px-6 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Order on WhatsApp</span>
+              </a>
+              <a
+                href={BUSINESS.telHref}
+                className="min-h-[48px] px-6 rounded-lg border-2 border-[#0A2463] bg-white hover:bg-slate-50 text-[#0A2463] text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
+                <span>Call now</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. MAIN PRODUCT HERO SHOWCASES (id="products") */}
+        <section id="products" className="divide-y divide-slate-200">
+          {PRODUCT_HEROES.map((item, idx) => {
+            const isReversed = idx % 2 === 1;
+            const bgClass = idx % 2 === 0 ? 'bg-[#F8FAFC]' : 'bg-white';
+
+            return (
+              <article key={item.id} className={bgClass}>
+                <div className="max-w-[1120px] mx-auto px-4 py-10 sm:py-14">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+                    <div
+                      className={`lg:col-span-6 overflow-hidden rounded-xl border border-slate-200 bg-slate-100 ${
+                        isReversed ? 'lg:order-2' : ''
+                      }`}
+                    >
+                      <ProductHeroImage item={item} />
+                    </div>
+
+                    <div
+                      className={`lg:col-span-6 flex flex-col justify-center ${
+                        isReversed ? 'lg:order-1' : ''
+                      }`}
+                    >
+                      <p className="text-xs font-mono font-semibold text-[#EA580C]">
+                        0{idx + 1}. Main Line
+                      </p>
+                      <h2 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.25rem)] font-bold text-[#0A2463] leading-tight tracking-tight text-balance">
+                        {item.title}
+                      </h2>
+                      <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-xl">
+                        {item.summary}
+                      </p>
+
+                      <p className="mt-4 text-sm text-slate-600">
+                        <span className="font-semibold text-slate-900">Brands stocked:</span>{' '}
+                        {item.brands.join(' · ')}
+                      </p>
+                      <p className="mt-1.5 text-sm text-slate-500">
+                        {item.packFormats}
+                      </p>
+
+                      <div className="mt-6">
+                        <a
+                          href={buildWhatsappUrl(item.whatsappPrompt)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="min-h-[46px] px-5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                        >
+                          <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                          <span>Ask price on WhatsApp</span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        {/* 4. DELIVERY (id="delivery") */}
+        <section id="delivery" className="bg-white border-y border-slate-200">
+          <div className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
+              Free delivery across Eastlands
+            </h2>
+            <p className="mt-1.5 text-base text-slate-600">
+              Free for a limited time, until {FREE_DELIVERY_END_TEXT}.
+            </p>
+
+            <div className={`mt-6 grid grid-cols-1 ${HOLIDAY_NOTICE_ON ? 'sm:grid-cols-2' : ''} gap-4`}>
+              <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                <p className="text-sm font-medium text-slate-600">Minimum order</p>
+                <p className="mt-1 font-display text-2xl font-bold text-[#0A2463] tabular-nums">
+                  {formatKes(MIN_DELIVERY_ORDER_KES)}
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  Walk-in pickup at our Kayole shop has no minimum.
+                </p>
+              </div>
+
+              {HOLIDAY_NOTICE_ON && (
+                <div className="p-5 rounded-xl bg-orange-50 border border-orange-200">
+                  <p className="text-sm font-medium text-[#9A3412]">Next dispatch</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-[#9A3412]">
+                    {HOLIDAY_REOPEN_TEXT}
+                  </p>
+                  <p className="mt-1 text-sm text-[#7C2D12]">
+                    Orders sent on WhatsApp now will be processed from then.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+                Areas we supply
+              </h3>
+              <p className="mt-2 text-base text-slate-800 leading-relaxed">
+                {AREAS_SUPPLIED.join(', ')}.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. HOW TO ORDER AND PAY */}
+        <section className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
+            How to order and pay
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
+              <Package className="w-6 h-6 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-display text-base font-bold text-[#0A2463]">
+                  1. Pick your product lines
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  Browse the main products we stock for shops and kiosks.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
+              <MessageCircle className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-display text-base font-bold text-[#0A2463]">
+                  2. Order on WhatsApp
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  Tap the WhatsApp button to get today’s prices and place your order.
+                </p>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
+              <CreditCard className="w-6 h-6 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="font-display text-base font-bold text-[#0A2463]">
+                  3. Pay on delivery or pickup
+                </p>
+                <p className="mt-1 text-sm text-slate-600">
+                  Pay by M-Pesa Till/Paybill or cash on delivery.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <p className="mt-5 text-base font-semibold text-[#0A2463]">
+            {BUSINESS.compliance}
+          </p>
+        </section>
+
+        {/* 6. FAQ (accordion, all collapsed by default) */}
+        <section className="bg-white border-y border-slate-200">
+          <div className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
+              FAQ
+            </h2>
+
+            <div className="mt-5 border border-slate-200 rounded-xl divide-y divide-slate-200 overflow-hidden bg-white">
+              {FAQS.map((faq, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <div key={faq.question}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full min-h-[56px] px-4 sm:px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-slate-50 transition-colors cursor-pointer"
+                    >
+                      <span className="font-display text-base font-semibold text-[#0A2463]">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-slate-500 shrink-0 transition-transform duration-150 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-4 sm:px-5 pb-4 text-base text-slate-700 leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. CONTACT (id="contact") */}
+        <section id="contact" className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
+            Contact
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <div className="flex-1 min-h-[260px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                <iframe
+                  title="Romwazi Enterprises Ltd — Kayole, Nairobi map"
+                  src={BUSINESS.mapEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full min-h-[260px] border-0"
+                />
+              </div>
+              <a
+                href={BUSINESS.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start min-h-[44px] px-5 rounded-lg bg-[#0A2463] hover:bg-[#1E3A8A] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors"
+              >
+                <Navigation className="w-4 h-4" aria-hidden="true" />
+                <span>Get Directions</span>
+              </a>
+            </div>
+
+            <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-500">Address</p>
+                  <p className="text-base font-medium text-slate-900">{BUSINESS.address}</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-500">Phone &amp; WhatsApp</p>
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+                    <a
+                      href={BUSINESS.telHref}
+                      className="font-mono text-base font-bold text-[#0A2463] underline underline-offset-4"
+                    >
+                      {BUSINESS.phoneDisplay}
+                    </a>
+                    <a
+                      href={BUSINESS.whatsappHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-semibold text-[#15803D] underline underline-offset-4"
+                    >
+                      WhatsApp us
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <Clock className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-500">Hours (Nairobi time)</p>
+                  <p className="text-base text-slate-900">{BUSINESS.hours}</p>
+                  <p className="text-sm font-medium text-[#0A2463] mt-0.5">
+                    {HOLIDAY_NOTICE_ON
+                      ? `Closed for the holidays · reopens ${HOLIDAY_REOPEN_TEXT}`
+                      : normalHours.label}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <CreditCard className="w-5 h-5 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-sm font-semibold text-slate-500">Payment methods</p>
+                  <p className="text-base text-slate-900">{BUSINESS.payments}</p>
+                  <p className="text-sm text-slate-600 mt-0.5">{BUSINESS.compliance}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

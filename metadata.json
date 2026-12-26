@@ -1,0 +1,6 @@
+{
+  "name": "Romwazi Enterprises Ltd",
+  "description": "Wholesale FMCG and everyday household essentials supplier in Kayole, Nairobi, Kenya. Supplying tissues, diapers, beverages, pantry staples, and detergents at competitive bulk prices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
