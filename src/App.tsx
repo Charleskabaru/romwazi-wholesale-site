@@ -114,7 +114,7 @@ export function App() {
             )}
 
             <h1 className="font-display text-[clamp(1.85rem,5vw,3rem)] font-extrabold text-white leading-[1.1] tracking-tight text-balance max-w-2xl">
-              Wholesale FMCG supply for dukas and kiosks in Eastlands.
+              Wholesale FMCG supply for <span className="text-[#F58220]">dukas and kiosks</span> in Eastlands.
             </h1>
 
             <p className="mt-3 text-base sm:text-lg text-blue-100 max-w-xl">
