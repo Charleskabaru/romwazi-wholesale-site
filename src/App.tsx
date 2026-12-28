@@ -168,16 +168,16 @@ export function App() {
                   Stationery
                 </h2>
                 <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-xl">
-                  Stationery is now in stock, including Kenafric Astar A4. Message us for items and prices.
+                  Now in stock: Kenafric Astar A4 exercise books, pencils, rubbers, manila paper and luminous paper. Message us for prices.
                 </p>
                 <img
                   src={stationeryImg}
-                  alt="Carton of Kenafric Astar A4 stationery at Romwazi"
+                  alt="Carton of Kenafric Astar A4 exercise books at Romwazi"
                   className="mt-6 w-full max-w-xl aspect-[4/3] object-cover rounded-xl border border-slate-200"
                 />
                 <a
                   href={buildWhatsappUrl(
-                    'Hello Romwazi Enterprises Ltd, please share your stationery items and wholesale prices.'
+                    'Hello Romwazi Enterprises Ltd, please share wholesale prices for exercise books, pencils, rubbers, manila and luminous paper.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
