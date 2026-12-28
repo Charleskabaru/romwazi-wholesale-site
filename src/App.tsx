@@ -71,6 +71,24 @@ export function App() {
   const [query, setQuery] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [normalHours, setNormalHours] = useState(() => getNairobiNormalStatus());
+  const [order, setOrder] = useState({ name: '', business: '', product: '', quantity: '', fulfilment: 'Delivery', location: '', notes: '' });
+
+  const sendOrderToWhatsApp = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const message = [
+      'Hello Romwazi Enterprises Ltd, I would like to place an order.',
+      'Customer name: ' + order.name,
+      order.business ? 'Shop/business: ' + order.business : '',
+      'Product(s): ' + order.product,
+      'Quantity / pack size: ' + order.quantity,
+      'Fulfilment: ' + order.fulfilment,
+      order.location ? 'Delivery location: ' + order.location : '',
+      order.notes ? 'Additional details: ' + order.notes : '',
+      '',
+      'Please confirm availability, total price and delivery arrangements.'
+    ].filter(Boolean).join('\\n');
+    window.open(buildWhatsappUrl(message), '_blank', 'noopener,noreferrer');
+  };
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -298,52 +316,75 @@ export function App() {
         </section>
 
         {/* 5. HOW TO ORDER AND PAY */}
-        <section className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
-            How to order and pay
-          </h2>
+        <section id="how-it-works" className="scroll-mt-20 bg-[#EEF3FA] border-y border-slate-200">
+          <div className="max-w-[1120px] mx-auto px-4 py-12 sm:py-16">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#EA580C]">Simple wholesale ordering</p>
+              <h2 className="mt-2 font-display text-2xl sm:text-3xl font-bold text-[#0A2463]">How it works</h2>
+              <p className="mt-2 text-slate-600">Fill in your order details below. We’ll prepare a WhatsApp message for you to review and send directly to Romwazi.</p>
+            </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
-              <Package className="w-6 h-6 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="font-display text-base font-bold text-[#0A2463]">
-                  1. Pick your product lines
-                </p>
-                <p className="mt-1 text-sm text-slate-600">
-                  Browse the main products we stock for shops and kiosks.
-                </p>
+            <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-5 rounded-xl bg-white border border-slate-200">
+                <Package className="w-6 h-6 text-[#EA580C]" aria-hidden="true" />
+                <p className="mt-3 font-display font-bold text-[#0A2463]">1. Choose your goods</p>
+                <p className="mt-1 text-sm text-slate-600">Tell us the products, pack sizes and quantities you need.</p>
+              </div>
+              <div className="p-5 rounded-xl bg-white border border-slate-200">
+                <MessageCircle className="w-6 h-6 text-[#15803D]" aria-hidden="true" />
+                <p className="mt-3 font-display font-bold text-[#0A2463]">2. Send via WhatsApp</p>
+                <p className="mt-1 text-sm text-slate-600">Review the prepared order message and tap Send in WhatsApp.</p>
+              </div>
+              <div className="p-5 rounded-xl bg-white border border-slate-200">
+                <CreditCard className="w-6 h-6 text-[#EA580C]" aria-hidden="true" />
+                <p className="mt-3 font-display font-bold text-[#0A2463]">3. Confirm and pay</p>
+                <p className="mt-1 text-sm text-slate-600">We confirm stock, pricing and delivery or pickup before payment.</p>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
-              <MessageCircle className="w-6 h-6 text-[#15803D] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="font-display text-base font-bold text-[#0A2463]">
-                  2. Order on WhatsApp
-                </p>
-                <p className="mt-1 text-sm text-slate-600">
-                  Tap the WhatsApp button to get today’s prices and place your order.
-                </p>
+            <form onSubmit={sendOrderToWhatsApp} className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#0A2463]">Build your order</h3>
+                  <p className="mt-1 text-sm text-slate-500">Required details are marked with an asterisk.</p>
+                </div>
+                <span className="text-xs font-semibold text-slate-500">Opens WhatsApp to send</span>
               </div>
-            </div>
-
-            <div className="p-5 rounded-xl bg-white border border-slate-200 flex items-start gap-3.5">
-              <CreditCard className="w-6 h-6 text-[#EA580C] shrink-0 mt-0.5" aria-hidden="true" />
-              <div>
-                <p className="font-display text-base font-bold text-[#0A2463]">
-                  3. Pay on delivery or pickup
-                </p>
-                <p className="mt-1 text-sm text-slate-600">
-                  Pay by M-Pesa Till/Paybill or cash on delivery.
-                </p>
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <label className="text-sm font-semibold text-slate-700">Your name *
+                  <input required value={order.name} onChange={(e) => setOrder({ ...order, name: e.target.value })} placeholder="Your full name" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="text-sm font-semibold text-slate-700">Shop / business name
+                  <input value={order.business} onChange={(e) => setOrder({ ...order, business: e.target.value })} placeholder="Your shop name (optional)" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="text-sm font-semibold text-slate-700">Product(s) you want *
+                  <input required value={order.product} onChange={(e) => setOrder({ ...order, product: e.target.value })} placeholder="e.g. Bella tissue, Hanan serviettes, rice" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="text-sm font-semibold text-slate-700">Quantity / pack size *
+                  <input required value={order.quantity} onChange={(e) => setOrder({ ...order, quantity: e.target.value })} placeholder="e.g. 3 bales, 2 cartons" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="text-sm font-semibold text-slate-700">Delivery or pickup *
+                  <select required value={order.fulfilment} onChange={(e) => setOrder({ ...order, fulfilment: e.target.value })} className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100">
+                    <option>Delivery</option>
+                    <option>Shop pickup</option>
+                  </select>
+                </label>
+                <label className="text-sm font-semibold text-slate-700">Delivery location
+                  <input value={order.location} onChange={(e) => setOrder({ ...order, location: e.target.value })} placeholder="Estate, road or landmark (if delivery)" className="mt-2 min-h-11 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
+                <label className="text-sm font-semibold text-slate-700 sm:col-span-2">Additional details
+                  <textarea rows={3} value={order.notes} onChange={(e) => setOrder({ ...order, notes: e.target.value })} placeholder="Any preferred brand, size or other instructions (optional)" className="mt-2 w-full rounded-lg border border-slate-300 p-3 outline-none focus:border-[#0A2463] focus:ring-2 focus:ring-blue-100" />
+                </label>
               </div>
-            </div>
+              <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs leading-5 text-slate-500">No payment is taken on this website. Your order is sent only after you press Send in WhatsApp.</p>
+                <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#15803D] px-6 font-bold text-white transition hover:bg-[#166534]">
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" /> Send order on WhatsApp
+                </button>
+              </div>
+            </form>
+            <p className="mt-5 text-sm font-semibold text-[#0A2463]">{BUSINESS.compliance}</p>
           </div>
-
-          <p className="mt-5 text-base font-semibold text-[#0A2463]">
-            {BUSINESS.compliance}
-          </p>
         </section>
 
         {/* 6. FAQ (accordion, all collapsed by default) */}
