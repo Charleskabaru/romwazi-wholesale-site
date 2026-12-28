@@ -72,7 +72,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'Sealed wholesale bales across popular baby diaper sizes and economy counter packs alongside flip-lid aloe baby wet wipes.',
     brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold'],
-    packFormats: 'Available in bales of 6–12 packs and cartons of 24 wipes',
+    packFormats: 'Diapers in 6 pcs and 12 pcs; wipes in cartons of 24',
     imageSrc: babyDiapersImg,
     imageAlt: 'Wholesale jumbo baby diaper packages and flip-top baby wet wipe packs',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Baby Diapers & Wet Wipes.',
