@@ -61,7 +61,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'High-turnover toilet tissue bales, soft facial tissues, catering serviettes, cling film, and aluminium foil rolls for shops, eateries, and events.',
     brands: ['Bella', 'Hanan', 'Tiara', 'Mfalme', 'Bella Wipes', 'Hanan Wipes', 'Hanan Foils', 'Hanan Cling Film'],
-    packFormats: 'Available in bales of 24–40 and cartons of 12 rolls',
+    packFormats: 'Available in bales of 24–40 and cartons of 12 rolls; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24',
     imageSrc: tissuesImg,
     imageAlt: 'Wholesale bales of toilet tissue, facial tissue boxes, catering serviettes, and foil roll',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Tissues, Serviettes & Foils.',
@@ -72,7 +72,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'Sealed wholesale bales across popular baby diaper sizes and economy counter packs alongside flip-lid aloe baby wet wipes.',
     brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold'],
-    packFormats: 'Diapers in 6 pcs and 12 pcs; wipes in cartons of 24',
+    packFormats: 'Diapers in 6 pcs and 12 pcs; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24',
     imageSrc: babyDiapersImg,
     imageAlt: 'Wholesale jumbo baby diaper packages and flip-top baby wet wipe packs',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Baby Diapers & Wet Wipes.',
