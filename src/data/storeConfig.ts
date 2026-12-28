@@ -10,7 +10,7 @@ import detergentsCareImg from '../assets/images/hero_detergents_care_17982805455
 // =========================================================================
 // EDITABLE CONFIG (change these values anytime)
 // =========================================================================
-export const HOLIDAY_NOTICE_ON = true;
+export const HOLIDAY_NOTICE_ON = false;
 export const HOLIDAY_REOPEN_TEXT = 'Mon 28 Dec, 7:30 AM';
 export const FREE_DELIVERY_END_TEXT = '31 Jan';
 
