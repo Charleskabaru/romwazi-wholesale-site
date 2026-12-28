@@ -60,7 +60,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     title: 'Tissues, Serviettes & Foils',
     summary:
       'High-turnover toilet tissue bales, soft facial tissues, catering serviettes, cling film, and aluminium foil rolls for shops, eateries, and events.',
-    brands: ['Bella', 'Tiara', 'Hanan', 'Romwazi Select', 'ChefWrap'],
+    brands: ['Bella', 'Hanan', 'Tiara', 'Mfalme', 'Bella Wipes', 'Hanan Wipes', 'Hanan Foils', 'Hanan Cling Film'],
     packFormats: 'Available in bales of 24–40 and cartons of 12 rolls',
     imageSrc: tissuesImg,
     imageAlt: 'Wholesale bales of toilet tissue, facial tissue boxes, catering serviettes, and foil roll',
@@ -71,7 +71,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     title: 'Baby Diapers & Wet Wipes',
     summary:
       'Sealed wholesale bales across popular baby diaper sizes and economy counter packs alongside flip-lid aloe baby wet wipes.',
-    brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold', 'GentleTouch'],
+    brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold'],
     packFormats: 'Available in bales of 6–12 packs and cartons of 24 wipes',
     imageSrc: babyDiapersImg,
     imageAlt: 'Wholesale jumbo baby diaper packages and flip-top baby wet wipe packs',
@@ -83,7 +83,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'Chiller-ready PET soda cases, energy drinks, long-life UHT whole milk cartons, and bulk fruit ice pops built for kiosks and weekend events.',
     brands: ['Pepsi', 'Mirinda', 'Predator', 'Mt. Kenya Milk', 'Assorted Ice Pops'],
-    packFormats: 'Available in cases of 24, cartons of 12 × 1L, and bundles of 100 pops',
+    packFormats: 'Available in cases of 24, cartons of 12 × 1L, and bundles of 60 pops',
     imageSrc: sodasDrinksImg,
     imageAlt: 'Wholesale cola and orange soda PET bottles, energy drinks, and UHT milk cartons',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Sodas, Milk & Cold Drinks.',
@@ -92,9 +92,9 @@ export const PRODUCT_HEROES: ProductHero[] = [
     id: 'beverages-baby-food',
     title: 'Beverages & Baby Food',
     summary:
-      'Trusted Nestlé infant cereal tins and instant coffee lines in both sachet outers and retail jars, plus local roast coffee pouches.',
+      'Trusted Nestlé infant cereal and instant coffee lines, plus local CoffeeBee coffee, all in sachets.',
     brands: ['Nestlé Cerelac', 'Nestlé Nescafé', 'CoffeeBee'],
-    packFormats: 'Available in cartons of 12 tins/jars and outers of 24–100 sachets',
+    packFormats: 'All available in sachets',
     imageSrc: beveragesBabyFoodImg,
     imageAlt: 'Wholesale baby cereal tins alongside instant coffee jars and sachet boxes',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Beverages & Baby Food (Cerelac, Nescafé).',
@@ -105,7 +105,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'Daily grocery staples and fast-moving counter snacks including long-grain rice, fortified flour bales, instant noodles, and biscuits.',
     brands: ['Biryani Gold', 'Kenya Millers', 'Indomie', 'Yego Shujaa', 'SunVeat Nice'],
-    packFormats: 'Available in 2kg × 12 bales, cartons of 40–72, and 300-piece boxes',
+    packFormats: 'Biryani rice in 25kg, biscuits in cartons of 36–72, and 300-piece boxes',
     imageSrc: riceFlourSnacksImg,
     imageAlt: 'Wholesale sacks of long-grain rice, flour packets, instant noodles, and biscuit boxes',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Rice, Flour & Snacks.',
@@ -116,7 +116,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'Everyday household washing powder detergents and trusted petroleum jelly jars stocked in sealed wholesale bales, trays, and cartons.',
     brands: ['Ariel', 'Omo', 'Vaseline', 'Arimis'],
-    packFormats: 'Available in bales of 12 × 500g, trays of 12 jars, and cartons of 24 tubs',
+    packFormats: 'Detergents in bales of 12 × 500g, 6 × 1kg and 10kg; jelly in trays of 12 jars and cartons of 24 tubs',
     imageSrc: detergentsCareImg,
     imageAlt: 'Wholesale laundry detergent pouches alongside petroleum jelly jars',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Detergents & Personal Care.',
