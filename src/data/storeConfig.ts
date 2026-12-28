@@ -61,7 +61,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     summary:
       'High-turnover toilet tissue bales, soft facial tissues, catering serviettes, cling film, and aluminium foil rolls for shops, eateries, and events.',
     brands: ['Bella', 'Hanan', 'Tiara', 'Mfalme', 'Bella Wipes', 'Hanan Wipes', 'Hanan Foils', 'Hanan Cling Film'],
-    packFormats: 'Available in bales of 24–40 and cartons of 12 rolls; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24',
+    packFormats: 'Available in bales of 24–40 and cartons of 12 rolls; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24; Hanan foil 45cm × 30m, 60m or 90m in cartons of 12',
     imageSrc: tissuesImg,
     imageAlt: 'Wholesale bales of Tiara, Mfalme and Hanan toilet tissue at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Tissues, Serviettes & Foils.',
