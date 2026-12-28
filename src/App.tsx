@@ -27,6 +27,7 @@ import { ProductHero } from './types/wholesale';
 import { getNairobiNormalStatus } from './utils/nairobiTime';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import stationeryImg from './assets/images/shop_stationery.jpg';
 
 const ProductHeroImage: React.FC<{ item: ProductHero }> = ({ item }) => {
   const [failed, setFailed] = useState(false);
@@ -167,8 +168,13 @@ export function App() {
                   Stationery
                 </h2>
                 <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-xl">
-                  Stationery is now in stock. Message us for items and prices.
+                  Stationery is now in stock, including Kenafric Astar A4. Message us for items and prices.
                 </p>
+                <img
+                  src={stationeryImg}
+                  alt="Carton of Kenafric Astar A4 stationery at Romwazi"
+                  className="mt-6 w-full max-w-xl aspect-[4/3] object-cover rounded-xl border border-slate-200"
+                />
                 <a
                   href={buildWhatsappUrl(
                     'Hello Romwazi Enterprises Ltd, please share your stationery items and wholesale prices.'
