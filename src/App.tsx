@@ -214,7 +214,9 @@ export function App() {
               <span className="text-slate-400" aria-hidden="true">⌕</span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products or brands..." className="w-full bg-transparent text-sm outline-none" aria-label="Search products or brands" />
             </label>
-          </div>\n\n          {PRODUCT_HEROES.filter((item) => !query.trim() || [item.title, item.summary, ...item.brands].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map((item, idx) => {
+          </div>
+
+          {PRODUCT_HEROES.filter((item) => !query.trim() || [item.title, item.summary, ...item.brands].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map((item, idx) => {
             if (activeTab === 'new') return null;
             if (activeTab === 'best' && !BEST_SELLER_IDS.includes(item.id)) return null;
 
