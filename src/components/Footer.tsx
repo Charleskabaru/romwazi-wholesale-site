@@ -2,17 +2,17 @@ import React from 'react';
 import { Facebook, Music2, Share2 } from 'lucide-react';
 import { buildSharePageWhatsappUrl } from '../data/storeConfig';
 
-const footerLinkClass = "block py-1.5 text-sm text-slate-300 hover:text-[#F58220] transition-colors";
+const footerLinkClass = "block py-1.5 text-sm text-slate-300 hover:text-[#F4A261] transition-colors";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#0D1B2A] text-slate-200 border-t border-slate-700">
+    <footer className="bg-[#0E1B2B] text-slate-200 border-t border-slate-700">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-12">
         <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] lg:gap-12">
           <div>
             <a href="#top" aria-label="Romwazi Enterprises home" className="inline-flex items-center gap-2 text-2xl font-extrabold tracking-tight text-white">
-              <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-[#F58220] text-[#F58220]">RE</span>
-              <span>ROMWAZI <span className="text-[#F58220]">ENTERPRISES</span></span>
+              <span className="h-2.5 w-2.5 rounded-full bg-teal" aria-hidden="true" />
+              <span className="font-display">Romwazi <span className="text-[#F4A261]">Enterprises</span></span>
             </a>
             <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
               Your reliable wholesale partner for everyday essentials — supplying quality products at competitive bulk prices.
@@ -57,13 +57,13 @@ export const Footer: React.FC = () => {
           <p className="text-xs text-slate-400">© 2026 Romwazi Enterprises Ltd. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-3">
             <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-slate-400">Follow us</span>
-            <a href="https://www.facebook.com/profile.php?id=61592577600861" target="_blank" rel="noopener noreferrer" aria-label="Romwazi on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F58220] hover:text-[#F58220] transition-colors">
+            <a href="https://www.facebook.com/profile.php?id=61592577600861" target="_blank" rel="noopener noreferrer" aria-label="Romwazi on Facebook" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F4A261] hover:text-[#F4A261] transition-colors">
               <Facebook className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a href="https://www.tiktok.com/@romwazi_enterpriseltd" target="_blank" rel="noopener noreferrer" aria-label="Romwazi on TikTok" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F58220] hover:text-[#F58220] transition-colors">
+            <a href="https://www.tiktok.com/@romwazi_enterpriseltd" target="_blank" rel="noopener noreferrer" aria-label="Romwazi on TikTok" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F4A261] hover:text-[#F4A261] transition-colors">
               <Music2 className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a href={buildSharePageWhatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Share Romwazi website on WhatsApp" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F58220] hover:text-[#F58220] transition-colors">
+            <a href={buildSharePageWhatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Share Romwazi website on WhatsApp" className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-white hover:border-[#F4A261] hover:text-[#F4A261] transition-colors">
               <Share2 className="h-5 w-5" aria-hidden="true" />
             </a>
           </div>

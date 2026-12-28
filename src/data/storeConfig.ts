@@ -1,3 +1,4 @@
+import stationeryImg from '../assets/images/shop_stationery.jpg';
 import { FaqItem, ProductHero } from '../types/wholesale';
 
 import tissuesImg from '../assets/images/shop_tissues.jpg';
@@ -57,6 +58,7 @@ export const AREAS_SUPPLIED: string[] = [
 export const PRODUCT_HEROES: ProductHero[] = [
   {
     id: 'tissues-foils',
+    categories: ['paper', 'household'],
     title: 'Tissues, Serviettes & Foils',
     summary:
       'High-turnover toilet tissue bales, soft facial tissues, catering serviettes, cling film, and aluminium foil rolls for shops, eateries, and events.',
@@ -68,6 +70,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
   },
   {
     id: 'baby-care',
+    categories: ['paper', 'personal'],
     title: 'Baby Diapers & Wet Wipes',
     summary:
       'Sealed wholesale bales across popular baby diaper sizes and economy counter packs alongside flip-lid aloe baby wet wipes.',
@@ -79,6 +82,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
   },
   {
     id: 'sodas-cold',
+    categories: ['food'],
     title: 'Sodas, Milk & Cold Drinks',
     summary:
       'Chiller-ready PET soda cases, energy drinks, long-life UHT whole milk cartons, and bulk fruit ice pops built for kiosks and weekend events.',
@@ -90,6 +94,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
   },
   {
     id: 'beverages-baby-food',
+    categories: ['food'],
     title: 'Beverages & Baby Food',
     summary:
       'Trusted Nestlé infant cereal and instant coffee lines, plus local CoffeeBee coffee, all in sachets.',
@@ -101,6 +106,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
   },
   {
     id: 'rice-flour-snacks',
+    categories: ['food'],
     title: 'Rice, Flour & Snacks',
     summary:
       'Daily grocery staples and fast-moving counter snacks including long-grain rice, fortified flour bales, instant noodles, and biscuits.',
@@ -112,6 +118,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
   },
   {
     id: 'detergents-care',
+    categories: ['household', 'personal'],
     title: 'Detergents & Personal Care',
     summary:
       'Everyday household washing powder detergents, laundry bar soap and trusted petroleum jelly jars stocked in sealed wholesale bales, trays, and cartons.',
@@ -120,6 +127,18 @@ export const PRODUCT_HEROES: ProductHero[] = [
     imageSrc: detergentsCareImg,
     imageAlt: 'Ariel, Omo and Sunlight washing powder, Menengai Cream bar soap and Arimis jelly at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Detergents & Personal Care.',
+  },
+  {
+    id: 'stationery',
+    categories: ['stationery'],
+    isNew: true,
+    title: 'Stationery',
+    summary: 'Now in stock: Kenafric Astar A4 exercise books, pencils, rubbers, manila paper and luminous paper.',
+    brands: ['Kenafric Astar'],
+    packFormats: 'Message us for pack sizes and prices',
+    imageSrc: stationeryImg,
+    imageAlt: 'Carton of Kenafric Astar A4 exercise books at Romwazi',
+    whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share wholesale prices for exercise books, pencils, rubbers, manila and luminous paper.',
   },
 ];
 

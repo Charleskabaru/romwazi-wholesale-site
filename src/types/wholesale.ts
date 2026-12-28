@@ -1,5 +1,7 @@
 export interface ProductHero {
   id: string;
+  categories: string[];
+  isNew?: boolean;
   title: string;
   summary: string;
   brands: string[];
