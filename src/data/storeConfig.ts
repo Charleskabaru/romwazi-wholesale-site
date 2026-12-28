@@ -1,7 +1,7 @@
 import stationeryImg from '../assets/images/shop_stationery.jpg';
 import { FaqItem, ProductHero } from '../types/wholesale';
 
-import tissuesImg from '../assets/images/shop_tissues.jpg';
+import tissuesImg from '../assets/images/shop_tissues_foils.jpg';
 import babyDiapersImg from '../assets/images/shop_diapers_wipes.jpg';
 import sodasDrinksImg from '../assets/images/hero_sodas_drinks_1798280546237.jpg';
 import beveragesBabyFoodImg from '../assets/images/hero_beverages_babyfood_1798280545457.jpg';
@@ -65,7 +65,7 @@ export const PRODUCT_HEROES: ProductHero[] = [
     brands: ['Bella', 'Hanan', 'Tiara', 'Mfalme', 'Bella Wipes', 'Hanan Wipes', 'Hanan Foils', 'Hanan Cling Film'],
     packFormats: 'Available in bales of 24–40 and cartons of 12 rolls; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24; Hanan foil 45cm × 30m, 60m or 90m in cartons of 12',
     imageSrc: tissuesImg,
-    imageAlt: 'Wholesale bales of Tiara, Mfalme and Hanan toilet tissue at Romwazi',
+    imageAlt: 'Cartons of Hanan aluminium foil and bales of Tiara, Mfalme, Hanan and Bella tissue at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Tissues, Serviettes & Foils.',
   },
   {
