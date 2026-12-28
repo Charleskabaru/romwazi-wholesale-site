@@ -283,9 +283,6 @@ export function App() {
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
               Free delivery across Eastlands
             </h2>
-            <p className="mt-1.5 text-base text-slate-600">
-              Free for a limited time, until {FREE_DELIVERY_END_TEXT}.
-            </p>
 
             <div className={`mt-6 grid grid-cols-1 ${HOLIDAY_NOTICE_ON ? 'sm:grid-cols-2' : ''} gap-4`}>
               <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200">
