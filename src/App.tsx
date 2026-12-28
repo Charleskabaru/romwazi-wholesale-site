@@ -209,7 +209,12 @@ export function App() {
             </article>
           )}
 
-          <div className="max-w-[1120px] mx-auto px-4 py-5 bg-white">\n            <label className="flex min-h-12 max-w-xl items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4">\n              <span className="text-slate-400" aria-hidden="true">⌕</span>\n              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products or brands..." className="w-full bg-transparent text-sm outline-none" aria-label="Search products or brands" />\n            </label>\n          </div>\n\n          {PRODUCT_HEROES.filter((item) => !query.trim() || [item.title, item.summary, ...item.brands].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map((item, idx) => {
+          <div className="max-w-[1120px] mx-auto px-4 py-5 bg-white">
+            <label className="flex min-h-12 max-w-xl items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4">
+              <span className="text-slate-400" aria-hidden="true">⌕</span>
+              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products or brands..." className="w-full bg-transparent text-sm outline-none" aria-label="Search products or brands" />
+            </label>
+          </div>\n\n          {PRODUCT_HEROES.filter((item) => !query.trim() || [item.title, item.summary, ...item.brands].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map((item, idx) => {
             if (activeTab === 'new') return null;
             if (activeTab === 'best' && !BEST_SELLER_IDS.includes(item.id)) return null;
 
