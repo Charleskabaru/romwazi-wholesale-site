@@ -57,7 +57,16 @@ const ProductHeroImage: React.FC<{ item: ProductHero }> = ({ item }) => {
   );
 };
 
+const PRODUCT_TABS = [
+  { id: 'all', label: 'All Products' },
+  { id: 'new', label: 'New Arrivals' },
+  { id: 'best', label: 'Best Sellers' },
+] as const;
+
+const BEST_SELLER_IDS = ['tissues-foils', 'rice-flour-snacks', 'detergents-care'];
+
 export function App() {
+  const [activeTab, setActiveTab] = useState<(typeof PRODUCT_TABS)[number]['id']>('all');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [normalHours, setNormalHours] = useState(() => getNairobiNormalStatus());
 
@@ -130,7 +139,55 @@ export function App() {
 
         {/* 3. MAIN PRODUCT HERO SHOWCASES (id="products") */}
         <section id="products" className="divide-y divide-slate-200">
+          <div className="bg-white">
+            <div className="max-w-[1120px] mx-auto px-4 py-3 flex flex-wrap gap-2">
+              {PRODUCT_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={activeTab === tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`min-h-[44px] px-4 rounded-lg border text-sm font-bold transition-colors cursor-pointer ${
+                    activeTab === tab.id
+                      ? 'bg-[#0A2463] border-[#0A2463] text-white'
+                      : 'bg-white border-slate-300 text-[#0A2463] hover:bg-slate-50'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {activeTab === 'new' && (
+            <article className="bg-[#F8FAFC]">
+              <div className="max-w-[1120px] mx-auto px-4 py-10 sm:py-14">
+                <p className="text-xs font-mono font-semibold text-[#EA580C]">New Arrival</p>
+                <h2 className="mt-2 font-display text-[clamp(1.6rem,3.5vw,2.25rem)] font-bold text-[#0A2463] leading-tight tracking-tight">
+                  Stationery
+                </h2>
+                <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-xl">
+                  Stationery is now in stock. Message us for items and prices.
+                </p>
+                <a
+                  href={buildWhatsappUrl(
+                    'Hello Romwazi Enterprises Ltd, please share your stationery items and wholesale prices.'
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 min-h-[46px] px-5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-sm sm:text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Ask price on WhatsApp</span>
+                </a>
+              </div>
+            </article>
+          )}
+
           {PRODUCT_HEROES.map((item, idx) => {
+            if (activeTab === 'new') return null;
+            if (activeTab === 'best' && !BEST_SELLER_IDS.includes(item.id)) return null;
+
             const isReversed = idx % 2 === 1;
             const bgClass = idx % 2 === 0 ? 'bg-[#F8FAFC]' : 'bg-white';
 
