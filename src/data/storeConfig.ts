@@ -5,7 +5,7 @@ import tissuesImg from '../assets/images/shop_tissues.jpg';
 import babyDiapersImg from '../assets/images/shop_diapers_wipes.jpg';
 import sodasDrinksImg from '../assets/images/hero_sodas_drinks_1798280546237.jpg';
 import beveragesBabyFoodImg from '../assets/images/hero_beverages_babyfood_1798280545457.jpg';
-import riceFlourSnacksImg from '../assets/images/hero_rice_flour_snacks_1798280546346.jpg';
+import riceFlourSnacksImg from '../assets/images/shop_rice_flour_snacks.jpg';
 import detergentsCareImg from '../assets/images/shop_detergents.jpg';
 
 // =========================================================================
@@ -109,11 +109,11 @@ export const PRODUCT_HEROES: ProductHero[] = [
     categories: ['food'],
     title: 'Rice, Flour & Snacks',
     summary:
-      'Daily grocery staples and fast-moving counter snacks including long-grain rice, fortified flour bales, instant noodles, and biscuits.',
-    brands: ['Biryani Gold', 'Kenya Millers', 'Indomie', 'Yego Shujaa', 'SunVeat Nice'],
+      'Daily grocery staples and fast-moving counter snacks including long-grain rice, fortified flour bales, instant noodles, biscuits, wafers and crisps.',
+    brands: ['Biryani Gold', 'Kenya Millers', 'Indomie', 'Yego Shujaa', 'SunVeat', 'Manji', 'NuVita', 'Lay’s', 'Doritos'],
     packFormats: 'Biryani rice in 25kg, biscuits in cartons of 36–72, and 300-piece boxes',
     imageSrc: riceFlourSnacksImg,
-    imageAlt: 'Wholesale sacks of long-grain rice, flour packets, instant noodles, and biscuit boxes',
+    imageAlt: 'Rice, flour and noodles, with cartons of biscuits, wafers, Doritos and Lay’s at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Rice, Flour & Snacks.',
   },
   {
