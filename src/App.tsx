@@ -385,8 +385,26 @@ export function App() {
           </div>
         </section>
 
+        {/* ABOUT US (id="about") */}
+        <section id="about" className="bg-white border-b border-slate-200 scroll-mt-20">
+          <div className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
+              About us
+            </h2>
+            <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-2xl">
+              Romwazi Enterprises Ltd is a wholesale supplier based in Kayole, Nairobi. We supply
+              dukas and kiosks with everyday goods, from tissues, detergents and drinks to food,
+              baby products and stationery.
+            </p>
+            <p className="mt-3 text-base text-slate-700 leading-relaxed max-w-2xl">
+              We deliver free across Eastlands on orders from {formatKes(MIN_DELIVERY_ORDER_KES)},
+              and you can also pick up from our Kayole shop.
+            </p>
+          </div>
+        </section>
+
         {/* 7. CONTACT (id="contact") */}
-        <section id="contact" className="max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
+        <section id="contact" className="scroll-mt-20 max-w-[1120px] mx-auto px-4 py-10 sm:py-12">
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A2463] tracking-tight">
             Contact
           </h2>
