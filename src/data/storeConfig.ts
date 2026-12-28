@@ -2,7 +2,7 @@ import stationeryImg from '../assets/images/shop_stationery.jpg';
 import { FaqItem, ProductHero } from '../types/wholesale';
 
 import tissuesImg from '../assets/images/shop_tissues.jpg';
-import babyDiapersImg from '../assets/images/hero_baby_diapers_1798280544537.jpg';
+import babyDiapersImg from '../assets/images/shop_diapers_wipes.jpg';
 import sodasDrinksImg from '../assets/images/hero_sodas_drinks_1798280546237.jpg';
 import beveragesBabyFoodImg from '../assets/images/hero_beverages_babyfood_1798280545457.jpg';
 import riceFlourSnacksImg from '../assets/images/hero_rice_flour_snacks_1798280546346.jpg';
@@ -74,10 +74,10 @@ export const PRODUCT_HEROES: ProductHero[] = [
     title: 'Baby Diapers & Wet Wipes',
     summary:
       'Sealed wholesale bales across popular baby diaper sizes and economy counter packs alongside flip-lid aloe baby wet wipes.',
-    brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold'],
+    brands: ['Pretty Baby', 'Maya', 'KissKids', 'Softcare Gold', 'Hanan Wipes'],
     packFormats: 'Diapers in 6 pcs and 12 pcs; Bella and Hanan wipes in cartons of 12, with some Hanan wipes in cartons of 24',
     imageSrc: babyDiapersImg,
-    imageAlt: 'Wholesale jumbo baby diaper packages and flip-top baby wet wipe packs',
+    imageAlt: 'Bale of Softcare Gold baby diapers and cartons of Hanan wipes at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Baby Diapers & Wet Wipes.',
   },
   {
