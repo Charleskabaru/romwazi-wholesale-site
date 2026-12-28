@@ -15,7 +15,6 @@ import {
   AREAS_SUPPLIED,
   BUSINESS,
   FAQS,
-  FREE_DELIVERY_END_TEXT,
   HOLIDAY_NOTICE_ON,
   HOLIDAY_REOPEN_TEXT,
   MIN_DELIVERY_ORDER_KES,
@@ -105,7 +104,7 @@ export function App() {
       <main className="flex-1">
         {/* 2. MAIN HERO */}
         <section className="bg-[#071B49] text-white border-b border-slate-200">
-          <div className="max-w-[1120px] mx-auto px-4 py-8 sm:py-12">
+          <div className="w-full max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">
             {HOLIDAY_NOTICE_ON && (
               <p className="mb-4 text-sm font-medium text-[#9A3412] bg-orange-50 border border-orange-200 rounded-lg px-3.5 py-2.5 leading-snug">
                 Closed for the holidays, reopening {HOLIDAY_REOPEN_TEXT}. Orders sent on WhatsApp
@@ -113,42 +112,42 @@ export function App() {
               </p>
             )}
 
-            <h1 className="font-display text-[clamp(1.85rem,5vw,3rem)] font-extrabold text-white leading-[1.1] tracking-tight text-balance max-w-2xl">
+            <h1 className="font-display text-[clamp(1.75rem,4.5vw,3.25rem)] font-extrabold text-white leading-[1.08] tracking-tight text-balance max-w-4xl break-words">
               Wholesale FMCG supply for <span className="text-[#F58220]">dukas and kiosks</span> in Eastlands.
             </h1>
 
-            <p className="mt-3 text-base sm:text-lg text-blue-100 max-w-xl">
+            <p className="mt-3 text-base sm:text-lg lg:text-xl text-blue-100 max-w-2xl">
               Genuine sealed goods from trusted brands.
             </p>
 
             {/* Two highlighted facts */}
-            <div className="mt-5 flex flex-wrap gap-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-semibold text-[#0A2463]">
+            <div className="mt-5 flex flex-col sm:flex-row flex-wrap gap-3">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-sm font-semibold text-[#0A2463] text-center">
                 <Truck className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
                 <span>Free delivery across Eastlands</span>
               </div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-sm font-semibold text-[#0A2463]">
+              <div className="w-full sm:w-auto inline-flex items-center justify-center sm:justify-start gap-2 px-3.5 py-2.5 rounded-lg bg-[#F8FAFC] border border-slate-200 text-sm font-semibold text-[#0A2463] text-center">
                 <Wallet className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
                 <span>Min. order {formatKes(MIN_DELIVERY_ORDER_KES)}</span>
               </div>
             </div>
 
             {/* Two CTA buttons */}
-            <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <div className="mt-6 flex w-full flex-col sm:w-auto sm:flex-row gap-3">
               <a
                 href={buildWhatsappUrl(
                   'Hello Romwazi Enterprises Ltd, I would like to place a wholesale order.'
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[48px] px-6 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:w-auto min-h-[48px] px-6 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Order on WhatsApp</span>
               </a>
               <a
                 href={BUSINESS.telHref}
-                className="min-h-[48px] px-6 rounded-lg border-2 border-[#0A2463] bg-white hover:bg-slate-50 text-[#0A2463] text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
+                className="w-full sm:w-auto min-h-[48px] px-6 rounded-lg border-2 border-[#0A2463] bg-white hover:bg-slate-50 text-[#0A2463] text-base font-bold inline-flex items-center justify-center gap-2 transition-colors"
               >
                 <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>Call now</span>
