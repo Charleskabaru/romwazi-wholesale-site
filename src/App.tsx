@@ -68,6 +68,7 @@ const BEST_SELLER_IDS = ['tissues-foils', 'rice-flour-snacks', 'detergents-care'
 
 export function App() {
   const [activeTab, setActiveTab] = useState<(typeof PRODUCT_TABS)[number]['id']>('all');
+  const [query, setQuery] = useState('');
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [normalHours, setNormalHours] = useState(() => getNairobiNormalStatus());
 
@@ -85,7 +86,7 @@ export function App() {
 
       <main className="flex-1">
         {/* 2. MAIN HERO */}
-        <section className="bg-white border-b border-slate-200">
+        <section className="bg-[#071B49] text-white border-b border-slate-200">
           <div className="max-w-[1120px] mx-auto px-4 py-8 sm:py-12">
             {HOLIDAY_NOTICE_ON && (
               <p className="mb-4 text-sm font-medium text-[#9A3412] bg-orange-50 border border-orange-200 rounded-lg px-3.5 py-2.5 leading-snug">
@@ -94,11 +95,11 @@ export function App() {
               </p>
             )}
 
-            <h1 className="font-display text-[clamp(1.85rem,5vw,3rem)] font-extrabold text-[#0A2463] leading-[1.1] tracking-tight text-balance max-w-2xl">
+            <h1 className="font-display text-[clamp(1.85rem,5vw,3rem)] font-extrabold text-white leading-[1.1] tracking-tight text-balance max-w-2xl">
               Wholesale FMCG supply for dukas and kiosks in Eastlands.
             </h1>
 
-            <p className="mt-3 text-base sm:text-lg text-slate-600 max-w-xl">
+            <p className="mt-3 text-base sm:text-lg text-blue-100 max-w-xl">
               Genuine sealed goods from trusted brands.
             </p>
 
@@ -190,7 +191,7 @@ export function App() {
             </article>
           )}
 
-          {PRODUCT_HEROES.map((item, idx) => {
+          <div className="max-w-[1120px] mx-auto px-4 py-5 bg-white">\n            <label className="flex min-h-12 max-w-xl items-center gap-3 rounded-xl border border-slate-300 bg-slate-50 px-4">\n              <span className="text-slate-400" aria-hidden="true">⌕</span>\n              <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products or brands..." className="w-full bg-transparent text-sm outline-none" aria-label="Search products or brands" />\n            </label>\n          </div>\n\n          {PRODUCT_HEROES.filter((item) => !query.trim() || [item.title, item.summary, ...item.brands].join(' ').toLowerCase().includes(query.trim().toLowerCase())).map((item, idx) => {
             if (activeTab === 'new') return null;
             if (activeTab === 'best' && !BEST_SELLER_IDS.includes(item.id)) return null;
 
