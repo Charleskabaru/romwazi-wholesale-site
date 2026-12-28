@@ -5,7 +5,7 @@ import babyDiapersImg from '../assets/images/hero_baby_diapers_1798280544537.jpg
 import sodasDrinksImg from '../assets/images/hero_sodas_drinks_1798280546237.jpg';
 import beveragesBabyFoodImg from '../assets/images/hero_beverages_babyfood_1798280545457.jpg';
 import riceFlourSnacksImg from '../assets/images/hero_rice_flour_snacks_1798280546346.jpg';
-import detergentsCareImg from '../assets/images/hero_detergents_care_1798280545521.jpg';
+import detergentsCareImg from '../assets/images/shop_detergents.jpg';
 
 // =========================================================================
 // EDITABLE CONFIG (change these values anytime)
@@ -114,11 +114,11 @@ export const PRODUCT_HEROES: ProductHero[] = [
     id: 'detergents-care',
     title: 'Detergents & Personal Care',
     summary:
-      'Everyday household washing powder detergents and trusted petroleum jelly jars stocked in sealed wholesale bales, trays, and cartons.',
-    brands: ['Ariel', 'Omo', 'Vaseline', 'Arimis'],
+      'Everyday household washing powder detergents, laundry bar soap and trusted petroleum jelly jars stocked in sealed wholesale bales, trays, and cartons.',
+    brands: ['Ariel', 'Omo', 'Sunlight', 'Menengai Cream', 'Vaseline', 'Arimis'],
     packFormats: 'Detergents in bales of 12 × 500g, 6 × 1kg and 10kg; jelly in trays of 12 jars and cartons of 24 tubs',
     imageSrc: detergentsCareImg,
-    imageAlt: 'Wholesale laundry detergent pouches alongside petroleum jelly jars',
+    imageAlt: 'Ariel, Omo and Sunlight washing powder, Menengai Cream bar soap and Arimis jelly at Romwazi',
     whatsappPrompt: 'Hello Romwazi Enterprises Ltd, please share today’s wholesale prices for Detergents & Personal Care.',
   },
 ];
